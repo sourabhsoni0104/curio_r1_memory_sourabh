@@ -31,7 +31,7 @@
         "location": "L1",
         "source": "step:1",
         "observed_at": 1,
-        "confidence": 0.8,
+        "confidence": 0.83,
         "status": "inferred",
         "kind": "inferred",
         "persistence": "temporary",
@@ -46,6 +46,7 @@
         },
         "replaced_by": null,
         "note": "",
+        "confidence_when_seen": 0.88,
         "steps_ago": 8,
         "history": [
           {
@@ -80,6 +81,7 @@
         },
         "replaced_by": null,
         "note": "",
+        "confidence_when_seen": 0.9,
         "steps_ago": 0
       },
       {
@@ -87,7 +89,7 @@
         "location": "L1",
         "source": "step:5",
         "observed_at": 5,
-        "confidence": 0.9,
+        "confidence": 0.95,
         "status": "known",
         "kind": "observed",
         "persistence": "temporary",
@@ -103,6 +105,7 @@
         },
         "replaced_by": null,
         "note": "",
+        "confidence_when_seen": 0.98,
         "steps_ago": 4,
         "history": [
           {
@@ -125,7 +128,7 @@
         "location": "L1",
         "source": "step:9",
         "observed_at": 9,
-        "confidence": 0.7,
+        "confidence": 0.92,
         "status": "known",
         "kind": "observed",
         "persistence": "temporary",
@@ -140,6 +143,7 @@
         },
         "replaced_by": null,
         "note": "",
+        "confidence_when_seen": 0.92,
         "steps_ago": 0,
         "history": [
           {
@@ -192,7 +196,7 @@
           "fact": "door N of L1 is locked",
           "direction": "N",
           "state": "locked",
-          "confidence": 0.7
+          "confidence": 0.92
         },
         "prefer": "current_run",
         "why": "exp_001 is from house_A. step:9 happened in this house."

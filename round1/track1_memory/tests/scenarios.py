@@ -1,14 +1,14 @@
 """Current-run scenarios. Each returns (got, right answer).
 
 SUPPLIED uses the two logs from the kit. OWN covers cases the kit does not have.
-Some of OWN fail. They stay here so the numbers show it.
+FRESH was written after the fixes for OWN and before running them. Failures stay in.
 """
 import json
 import tempfile
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent
-SUPPLIED, OWN = {}, {}
+SUPPLIED, OWN, FRESH = {}, {}, {}
 
 
 def scenario(group):
@@ -24,6 +24,10 @@ def move(step, room, direction, to=None, reason="door_locked", observed=()):
             "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": direction},
             "outcome": {"status": "success"} if to else {"status": "failed", "reason": reason},
             "arrived_at": to or room}
+
+
+def at(event, x, y):
+    return {**event, "pose": {"x": x, "y": y, "heading": "N"}}
 
 
 def look(step, room, observed=(), glimpses=None):
@@ -212,3 +216,56 @@ def old_sighting_loses_confidence(new):
     """A door found locked 40 steps ago should be less certain than one from the last step."""
     mem = fill(new(), [move(1, "A", "N"), move(41, "A", "E")])
     return mem.door_now("A", "N").confidence < mem.door_now("A", "E").confidence, True
+
+
+# ----------------------------------------------------------- fresh scenarios
+@scenario(FRESH)
+def noisy_position_still_links(new):
+    """Poses are half a metre off. A's locked north door is still C's south door."""
+    mem = fill(new(), [at(move(1, "A", "N"), 0.3, -0.2), at(look(2, "C"), -0.2, 4.3)])
+    return state(mem, "C", "S"), "locked"
+
+
+@scenario(FRESH)
+def far_room_is_not_linked(new):
+    """C is two rooms north, so A's door says nothing about it."""
+    mem = fill(new(), [at(move(1, "A", "N"), 0, 0), at(look(2, "C"), 0, 8)])
+    return state(mem, "C", "S"), "unknown"
+
+
+@scenario(FRESH)
+def plant_in_two_rooms(new):
+    """Plants don't wander. Two green plants are two plants."""
+    mem = fill(new(), [look(1, "A", [thing("plant", "green")]), look(2, "B", [thing("plant", "green")])])
+    return objects(mem, "A"), [("green plant in A", "known")]
+
+
+@scenario(FRESH)
+def cup_comes_back(new):
+    """Seen in A, then B, then A again. A is known and B is in doubt."""
+    red = [thing("cup", "red")]
+    mem = fill(new(), [look(1, "A", red), look(2, "B", red), look(3, "A", red)])
+    return objects(mem, "A") + objects(mem, "B"), [("red cup in A", "known"), ("red cup in B", "unknown")]
+
+
+@scenario(FRESH)
+def two_red_cups_stay_known(new):
+    """Two red cups together in A. One more in B, with both still in A afterwards, makes three."""
+    red = thing("cup", "red")
+    mem = fill(new(), [look(1, "A", [red, red]), look(2, "B", [red]), look(3, "A", [red, red])])
+    return objects(mem, "B"), [("red cup in B", "known")]
+
+
+@scenario(FRESH)
+def seeing_a_door_again_restores_confidence(new):
+    mem = fill(new(), [move(1, "A", "N"), move(60, "A", "N")])
+    door = mem.door_now("A", "N")
+    return (door.confidence, door.source), (0.98, "step:60")
+
+
+@scenario(FRESH)
+def lessons_do_not_fade(new):
+    mem = new()
+    before = [b.confidence for b in mem.consolidate() if b.about["name"] == "kitchen_cue"]
+    fill(mem, [look(1, "A"), look(500, "A")])
+    return [b.confidence for b in mem.beliefs if b.about.get("name") == "kitchen_cue"], before

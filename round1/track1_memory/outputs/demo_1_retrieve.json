@@ -39,34 +39,7 @@
           "dining_room"
         ]
       },
-      0.945
-    ],
-    [
-      {
-        "id": "exp_013",
-        "environment": "house_A",
-        "situation": {
-          "location_type": "dining_room",
-          "visible": [
-            "shelf",
-            "cup"
-          ],
-          "mission": "find cup next to saucer"
-        },
-        "action": {
-          "action": "TAKE_PICTURE",
-          "target": "cup"
-        },
-        "outcome": "failure",
-        "lesson": "A green cup on the shelf was a distractor. The right cup was on the table next to a saucer.",
-        "times_observed": 1,
-        "last_seen": "2026-11-27",
-        "tags": [
-          "distractor",
-          "cup"
-        ]
-      },
-      0.803
+      0.943
     ],
     [
       {
@@ -93,7 +66,34 @@
           "cup"
         ]
       },
-      0.7
+      0.806
+    ],
+    [
+      {
+        "id": "exp_013",
+        "environment": "house_A",
+        "situation": {
+          "location_type": "dining_room",
+          "visible": [
+            "shelf",
+            "cup"
+          ],
+          "mission": "find cup next to saucer"
+        },
+        "action": {
+          "action": "TAKE_PICTURE",
+          "target": "cup"
+        },
+        "outcome": "failure",
+        "lesson": "A green cup on the shelf was a distractor. The right cup was on the table next to a saucer.",
+        "times_observed": 1,
+        "last_seen": "2026-11-27",
+        "tags": [
+          "distractor",
+          "cup"
+        ]
+      },
+      0.795
     ]
   ],
   "status": "ok",
