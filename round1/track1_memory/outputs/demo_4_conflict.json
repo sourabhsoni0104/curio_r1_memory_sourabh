@@ -1,0 +1,371 @@
+{
+  "demo": "4_conflict",
+  "input": {
+    "id": "q3_conflict",
+    "situation": {
+      "location_type": "hallway",
+      "visible": [
+        "plant",
+        "doorway"
+      ],
+      "mission": "find cup"
+    },
+    "note": "Prior exp_001 says go north. The current-run example shows north from L1 failed (door_locked)."
+  },
+  "output": {
+    "prior": [
+      {
+        "source": "exp_001",
+        "score": 1.0,
+        "environment": "house_A",
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": "success",
+        "lesson": "Going north from the first hallway led to a second hallway with more rooms.",
+        "times_observed": 4,
+        "last_seen": "2026-11-28"
+      },
+      {
+        "source": "exp_007",
+        "score": 0.854,
+        "environment": "house_A",
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "E"
+        },
+        "outcome": "success",
+        "lesson": "East from the first hallway was the living room. From there, north reached the dining room.",
+        "times_observed": 2,
+        "last_seen": "2026-11-26"
+      },
+      {
+        "source": "exp_010",
+        "score": 0.854,
+        "environment": "house_B",
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": "success",
+        "lesson": "The north door of the hallway was open on a later day.",
+        "times_observed": 1,
+        "last_seen": "2026-12-05"
+      }
+    ],
+    "current_run": [
+      {
+        "fact": "door S of L1 is open",
+        "location": "L1",
+        "source": "step:2",
+        "observed_at": 2,
+        "confidence": 0.8,
+        "status": "inferred",
+        "kind": "inferred",
+        "persistence": "temporary",
+        "supporting": [
+          "step:2"
+        ],
+        "counterexamples": [],
+        "topic": "door",
+        "about": {
+          "direction": "S",
+          "state": "open"
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 10,
+        "history": [
+          {
+            "step": 2,
+            "state": "open",
+            "source": "step:2",
+            "kind": "inferred",
+            "seen_from": "L0"
+          }
+        ]
+      },
+      {
+        "fact": "green plant in L1",
+        "location": "L1",
+        "source": "step:12",
+        "observed_at": 12,
+        "confidence": 0.9,
+        "status": "known",
+        "kind": "observed",
+        "persistence": "temporary",
+        "supporting": [
+          "step:3",
+          "step:4",
+          "step:5",
+          "step:12"
+        ],
+        "counterexamples": [],
+        "topic": "object",
+        "about": {
+          "label": "plant",
+          "color": "green"
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 0
+      },
+      {
+        "fact": "through the S doorway of L1: shoe_rack",
+        "location": "L1",
+        "source": "step:3",
+        "observed_at": 3,
+        "confidence": 0.9,
+        "status": "known",
+        "kind": "observed",
+        "persistence": "temporary",
+        "supporting": [
+          "step:3"
+        ],
+        "counterexamples": [],
+        "topic": "glimpse",
+        "about": {
+          "direction": "S",
+          "labels": [
+            "shoe_rack"
+          ]
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 9
+      },
+      {
+        "fact": "through the E doorway of L1: counter, fridge, sink",
+        "location": "L1",
+        "source": "step:3",
+        "observed_at": 3,
+        "confidence": 0.9,
+        "status": "known",
+        "kind": "observed",
+        "persistence": "temporary",
+        "supporting": [
+          "step:3"
+        ],
+        "counterexamples": [],
+        "topic": "glimpse",
+        "about": {
+          "direction": "E",
+          "labels": [
+            "counter",
+            "fridge",
+            "sink"
+          ]
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 9
+      },
+      {
+        "fact": "room E of L1 is probably a kitchen (fridge, sink)",
+        "location": "L1",
+        "source": "step:3",
+        "observed_at": 3,
+        "confidence": 0.88,
+        "status": "inferred",
+        "kind": "inferred",
+        "persistence": "temporary",
+        "supporting": [
+          "step:3",
+          "exp_002",
+          "exp_022"
+        ],
+        "counterexamples": [],
+        "topic": "room_type",
+        "about": {
+          "direction": "E",
+          "type": "kitchen"
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 9
+      },
+      {
+        "fact": "through the W doorway of L1: sofa",
+        "location": "L1",
+        "source": "step:3",
+        "observed_at": 3,
+        "confidence": 0.9,
+        "status": "known",
+        "kind": "observed",
+        "persistence": "temporary",
+        "supporting": [
+          "step:3"
+        ],
+        "counterexamples": [],
+        "topic": "glimpse",
+        "about": {
+          "direction": "W",
+          "labels": [
+            "sofa"
+          ]
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 9
+      },
+      {
+        "fact": "through the N doorway of L1: nothing large",
+        "location": "L1",
+        "source": "step:3",
+        "observed_at": 3,
+        "confidence": 0.9,
+        "status": "known",
+        "kind": "observed",
+        "persistence": "temporary",
+        "supporting": [
+          "step:3"
+        ],
+        "counterexamples": [],
+        "topic": "glimpse",
+        "about": {
+          "direction": "N",
+          "labels": []
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 9
+      },
+      {
+        "fact": "door N of L1 is locked",
+        "location": "L1",
+        "source": "step:4",
+        "observed_at": 4,
+        "confidence": 0.9,
+        "status": "known",
+        "kind": "observed",
+        "persistence": "temporary",
+        "supporting": [
+          "step:4"
+        ],
+        "counterexamples": [],
+        "topic": "door",
+        "about": {
+          "direction": "N",
+          "state": "locked"
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 8,
+        "history": [
+          {
+            "step": 4,
+            "state": "locked",
+            "source": "step:4",
+            "kind": "observed"
+          }
+        ]
+      },
+      {
+        "fact": "door W of L1 is open",
+        "location": "L1",
+        "source": "step:5",
+        "observed_at": 5,
+        "confidence": 0.9,
+        "status": "known",
+        "kind": "observed",
+        "persistence": "temporary",
+        "supporting": [
+          "step:5"
+        ],
+        "counterexamples": [],
+        "topic": "door",
+        "about": {
+          "direction": "W",
+          "state": "open"
+        },
+        "replaced_by": null,
+        "note": "",
+        "steps_ago": 7,
+        "history": [
+          {
+            "step": 5,
+            "state": "open",
+            "source": "step:5",
+            "kind": "observed"
+          }
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "type": "prior_vs_current_run",
+        "prior": {
+          "source": "exp_001",
+          "score": 1.0,
+          "environment": "house_A",
+          "action": {
+            "action": "MOVE_TO_ADJACENT_LOCATION",
+            "direction": "N"
+          },
+          "outcome": "success",
+          "lesson": "Going north from the first hallway led to a second hallway with more rooms.",
+          "times_observed": 4,
+          "last_seen": "2026-11-28"
+        },
+        "current_run": {
+          "source": "step:4",
+          "location": "L1",
+          "fact": "door N of L1 is locked",
+          "direction": "N",
+          "state": "locked",
+          "confidence": 0.9
+        },
+        "prefer": "current_run",
+        "why": "exp_001 is from house_A. step:4 happened in this house."
+      },
+      {
+        "type": "prior_vs_current_run",
+        "prior": {
+          "source": "exp_010",
+          "score": 0.854,
+          "environment": "house_B",
+          "action": {
+            "action": "MOVE_TO_ADJACENT_LOCATION",
+            "direction": "N"
+          },
+          "outcome": "success",
+          "lesson": "The north door of the hallway was open on a later day.",
+          "times_observed": 1,
+          "last_seen": "2026-12-05"
+        },
+        "current_run": {
+          "source": "step:4",
+          "location": "L1",
+          "fact": "door N of L1 is locked",
+          "direction": "N",
+          "state": "locked",
+          "confidence": 0.9
+        },
+        "prefer": "current_run",
+        "why": "exp_010 is from house_B. step:4 happened in this house."
+      },
+      {
+        "type": "prior_vs_prior",
+        "sources": [
+          "exp_010",
+          "exp_009"
+        ],
+        "states": {
+          "exp_010": "open",
+          "exp_009": "locked"
+        },
+        "prefer": "exp_010",
+        "why": "same move in house_B, and exp_010 is newer"
+      }
+    ],
+    "unknowns": [
+      {
+        "about": "L1 E",
+        "detail": "doorway seen but never tried, it could be locked"
+      }
+    ]
+  },
+  "status": "ok",
+  "note": ""
+}

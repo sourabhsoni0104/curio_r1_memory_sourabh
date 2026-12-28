@@ -1,0 +1,86 @@
+{
+  "demo": "8_consolidation",
+  "input": "all prior experiences + current run",
+  "output": [
+    {
+      "fact": "a fridge, stove or sink through a doorway usually means a kitchen",
+      "location": null,
+      "source": "exp_002, exp_022",
+      "observed_at": "2026-11-28",
+      "confidence": 0.88,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_002",
+        "exp_022"
+      ],
+      "counterexamples": [],
+      "topic": "lesson",
+      "about": {
+        "name": "kitchen_cue"
+      },
+      "replaced_by": null,
+      "note": "no counterexample found yet"
+    },
+    {
+      "fact": "most doorways can be crossed, but any of them can be locked on a given day",
+      "location": null,
+      "source": "exp_001, exp_002, exp_007, exp_010, exp_011, exp_017, exp_021, step:2, step:5, step:7, step:9, step:10, step:11",
+      "observed_at": "2026-12-07",
+      "confidence": 0.85,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_001",
+        "exp_002",
+        "exp_007",
+        "exp_010",
+        "exp_011",
+        "exp_017",
+        "exp_021",
+        "step:2",
+        "step:5",
+        "step:7",
+        "step:9",
+        "step:10",
+        "step:11"
+      ],
+      "counterexamples": [
+        "exp_009",
+        "exp_020",
+        "step:4"
+      ],
+      "topic": "lesson",
+      "about": {
+        "name": "doors_usually_open"
+      },
+      "replaced_by": null,
+      "note": "exp_009, exp_020, step:4 went the other way, so confidence is 0.85 instead of 0.96"
+    },
+    {
+      "fact": "storage rooms and closets are rarely worth searching for a cup",
+      "location": null,
+      "source": "exp_005, exp_018",
+      "observed_at": "2026-12-07",
+      "confidence": 0.83,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_005",
+        "exp_018"
+      ],
+      "counterexamples": [],
+      "topic": "lesson",
+      "about": {
+        "name": "small_rooms_empty"
+      },
+      "replaced_by": null,
+      "note": "no counterexample found yet"
+    }
+  ],
+  "status": "ok",
+  "note": ""
+}
