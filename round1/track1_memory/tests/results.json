@@ -1,0 +1,482 @@
+{
+  "full": {
+    "retrieval": {
+      "supplied": {
+        "precision": "10/10",
+        "recall": "10/10",
+        "nothing": "1/1",
+        "misses": []
+      },
+      "own": {
+        "precision": "14/18",
+        "recall": "14/17",
+        "nothing": "3/3",
+        "misses": [
+          {
+            "id": "sign_in_corridor",
+            "got": [
+              "exp_011",
+              "exp_017",
+              "exp_012"
+            ],
+            "relevant": [
+              "exp_011"
+            ]
+          },
+          {
+            "id": "cup_on_sofa",
+            "got": [
+              "exp_006",
+              "exp_021",
+              "exp_020"
+            ],
+            "relevant": [
+              "exp_006"
+            ]
+          },
+          {
+            "id": "synonyms",
+            "got": [],
+            "relevant": [
+              "exp_006",
+              "exp_020",
+              "exp_021"
+            ]
+          }
+        ]
+      }
+    },
+    "scenarios": {
+      "supplied": {
+        "passed": "5/5",
+        "failed": []
+      },
+      "own": {
+        "passed": "13/16",
+        "failed": [
+          {
+            "id": "door_from_the_side_never_walked",
+            "got": "unknown",
+            "right": "locked"
+          },
+          {
+            "id": "cup_moved_to_another_room",
+            "got": false,
+            "right": true
+          },
+          {
+            "id": "old_sighting_loses_confidence",
+            "got": false,
+            "right": true
+          }
+        ]
+      }
+    },
+    "simulator": {
+      "known": "8942/11268",
+      "right": "8463/8942",
+      "known_percent": 79.4,
+      "right_percent": 94.6
+    }
+  },
+  "no threshold": {
+    "retrieval": {
+      "supplied": {
+        "precision": "10/15",
+        "recall": "10/10",
+        "nothing": "0/1",
+        "misses": [
+          {
+            "id": "q4_occlusion",
+            "got": [
+              "exp_008",
+              "exp_003",
+              "exp_019"
+            ],
+            "relevant": [
+              "exp_008"
+            ]
+          },
+          {
+            "id": "q5_unknown",
+            "got": [
+              "exp_001",
+              "exp_002",
+              "exp_021"
+            ],
+            "relevant": []
+          }
+        ]
+      },
+      "own": {
+        "precision": "15/36",
+        "recall": "15/17",
+        "nothing": "0/3",
+        "misses": [
+          {
+            "id": "sign_in_corridor",
+            "got": [
+              "exp_011",
+              "exp_017",
+              "exp_012"
+            ],
+            "relevant": [
+              "exp_011"
+            ]
+          },
+          {
+            "id": "closet_with_box",
+            "got": [
+              "exp_018",
+              "exp_005",
+              "exp_001"
+            ],
+            "relevant": [
+              "exp_005",
+              "exp_018"
+            ]
+          },
+          {
+            "id": "cup_on_sofa",
+            "got": [
+              "exp_006",
+              "exp_021",
+              "exp_020"
+            ],
+            "relevant": [
+              "exp_006"
+            ]
+          },
+          {
+            "id": "cup_in_kitchen",
+            "got": [
+              "exp_014",
+              "exp_004",
+              "exp_013"
+            ],
+            "relevant": [
+              "exp_004",
+              "exp_014"
+            ]
+          },
+          {
+            "id": "bathroom",
+            "got": [
+              "exp_015",
+              "exp_003",
+              "exp_016"
+            ],
+            "relevant": []
+          },
+          {
+            "id": "garage_with_doorway",
+            "got": [
+              "exp_007",
+              "exp_017",
+              "exp_010"
+            ],
+            "relevant": []
+          },
+          {
+            "id": "bedroom",
+            "got": [
+              "exp_001",
+              "exp_002",
+              "exp_021"
+            ],
+            "relevant": []
+          },
+          {
+            "id": "synonyms",
+            "got": [
+              "exp_001",
+              "exp_002",
+              "exp_021"
+            ],
+            "relevant": [
+              "exp_006",
+              "exp_020",
+              "exp_021"
+            ]
+          },
+          {
+            "id": "return_from_garden",
+            "got": [
+              "exp_016",
+              "exp_015",
+              "exp_003"
+            ],
+            "relevant": [
+              "exp_016"
+            ]
+          },
+          {
+            "id": "entrance",
+            "got": [
+              "exp_015",
+              "exp_003",
+              "exp_016"
+            ],
+            "relevant": [
+              "exp_015"
+            ]
+          }
+        ]
+      }
+    },
+    "scenarios": {
+      "supplied": {
+        "passed": "5/5",
+        "failed": []
+      },
+      "own": {
+        "passed": "12/16",
+        "failed": [
+          {
+            "id": "empty_run",
+            "got": [
+              {
+                "start": null,
+                "route": []
+              },
+              [],
+              [
+                {
+                  "type": "prior_vs_prior",
+                  "sources": [
+                    "exp_020",
+                    "exp_010"
+                  ],
+                  "states": {
+                    "exp_020": "locked",
+                    "exp_010": "open"
+                  },
+                  "prefer": "exp_020",
+                  "why": "same move in house_B, and exp_020 is newer"
+                },
+                {
+                  "type": "prior_vs_prior",
+                  "sources": [
+                    "exp_010",
+                    "exp_009"
+                  ],
+                  "states": {
+                    "exp_010": "open",
+                    "exp_009": "locked"
+                  },
+                  "prefer": "exp_010",
+                  "why": "same move in house_B, and exp_010 is newer"
+                }
+              ]
+            ],
+            "right": [
+              {
+                "start": null,
+                "route": []
+              },
+              [],
+              []
+            ]
+          },
+          {
+            "id": "door_from_the_side_never_walked",
+            "got": "unknown",
+            "right": "locked"
+          },
+          {
+            "id": "cup_moved_to_another_room",
+            "got": false,
+            "right": true
+          },
+          {
+            "id": "old_sighting_loses_confidence",
+            "got": false,
+            "right": true
+          }
+        ]
+      }
+    },
+    "simulator": null
+  },
+  "all objects equal": {
+    "retrieval": {
+      "supplied": {
+        "precision": "10/10",
+        "recall": "10/10",
+        "nothing": "1/1",
+        "misses": []
+      },
+      "own": {
+        "precision": "14/22",
+        "recall": "14/17",
+        "nothing": "2/3",
+        "misses": [
+          {
+            "id": "sign_in_corridor",
+            "got": [
+              "exp_011",
+              "exp_017",
+              "exp_007"
+            ],
+            "relevant": [
+              "exp_011"
+            ]
+          },
+          {
+            "id": "cup_on_sofa",
+            "got": [
+              "exp_006",
+              "exp_021",
+              "exp_020"
+            ],
+            "relevant": [
+              "exp_006"
+            ]
+          },
+          {
+            "id": "cup_in_kitchen",
+            "got": [
+              "exp_014",
+              "exp_004",
+              "exp_013"
+            ],
+            "relevant": [
+              "exp_004",
+              "exp_014"
+            ]
+          },
+          {
+            "id": "garage_with_doorway",
+            "got": [
+              "exp_007",
+              "exp_017",
+              "exp_010"
+            ],
+            "relevant": []
+          },
+          {
+            "id": "synonyms",
+            "got": [],
+            "relevant": [
+              "exp_006",
+              "exp_020",
+              "exp_021"
+            ]
+          }
+        ]
+      }
+    },
+    "scenarios": {
+      "supplied": {
+        "passed": "5/5",
+        "failed": []
+      },
+      "own": {
+        "passed": "13/16",
+        "failed": [
+          {
+            "id": "door_from_the_side_never_walked",
+            "got": "unknown",
+            "right": "locked"
+          },
+          {
+            "id": "cup_moved_to_another_room",
+            "got": false,
+            "right": true
+          },
+          {
+            "id": "old_sighting_loses_confidence",
+            "got": false,
+            "right": true
+          }
+        ]
+      }
+    },
+    "simulator": null
+  },
+  "doors not linked": {
+    "retrieval": {
+      "supplied": {
+        "precision": "10/10",
+        "recall": "10/10",
+        "nothing": "1/1",
+        "misses": []
+      },
+      "own": {
+        "precision": "14/18",
+        "recall": "14/17",
+        "nothing": "3/3",
+        "misses": [
+          {
+            "id": "sign_in_corridor",
+            "got": [
+              "exp_011",
+              "exp_017",
+              "exp_012"
+            ],
+            "relevant": [
+              "exp_011"
+            ]
+          },
+          {
+            "id": "cup_on_sofa",
+            "got": [
+              "exp_006",
+              "exp_021",
+              "exp_020"
+            ],
+            "relevant": [
+              "exp_006"
+            ]
+          },
+          {
+            "id": "synonyms",
+            "got": [],
+            "relevant": [
+              "exp_006",
+              "exp_020",
+              "exp_021"
+            ]
+          }
+        ]
+      }
+    },
+    "scenarios": {
+      "supplied": {
+        "passed": "5/5",
+        "failed": []
+      },
+      "own": {
+        "passed": "12/16",
+        "failed": [
+          {
+            "id": "door_locks_behind_the_agent",
+            "got": "open",
+            "right": "locked"
+          },
+          {
+            "id": "door_from_the_side_never_walked",
+            "got": "unknown",
+            "right": "locked"
+          },
+          {
+            "id": "cup_moved_to_another_room",
+            "got": false,
+            "right": true
+          },
+          {
+            "id": "old_sighting_loses_confidence",
+            "got": false,
+            "right": true
+          }
+        ]
+      }
+    },
+    "simulator": {
+      "known": "7482/11268",
+      "right": "7042/7482",
+      "known_percent": 66.4,
+      "right_percent": 94.1
+    }
+  }
+}
