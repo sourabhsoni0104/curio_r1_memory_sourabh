@@ -88,8 +88,14 @@ class Memory:
     def retrieve(self, situation, k=3):
         """Return up to k relevant prior experiences as [(experience, score), ...].
         Return [] when nothing is relevant."""
-        scored = [(exp, round(sum(self.score_parts(situation, exp).values()), 3)) for exp in self.prior]
-        kept = [(exp, score) for exp, score in scored if score >= self.threshold]
+        kept = []
+        for exp in self.prior:
+            parts = self.score_parts(situation, exp)
+            score = round(sum(parts.values()), 3)
+            # In a different room, a shared doorway is not enough. The objects must match well.
+            same_place = parts.get("room") or parts.get("objects", 0) >= WEIGHTS["objects"] / 2
+            if self.threshold == 0 or (score >= self.threshold and same_place):
+                kept.append((exp, score))
         # Equal scores: seen more often first, then more recent, then by id.
         kept.sort(key=lambda pair: pair[0]["id"])
         kept.sort(key=lambda pair: (pair[1], pair[0]["times_observed"], pair[0]["last_seen"]), reverse=True)
