@@ -60,7 +60,7 @@
         "location": "L1",
         "source": "step:2",
         "observed_at": 2,
-        "confidence": 0.82,
+        "confidence": 0.85,
         "status": "inferred",
         "kind": "inferred",
         "persistence": "temporary",
@@ -76,6 +76,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.88,
+        "gone": false,
         "steps_ago": 10,
         "history": [
           {
@@ -111,6 +112,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.9,
+        "gone": false,
         "steps_ago": 0
       },
       {
@@ -136,6 +138,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.9,
+        "gone": false,
         "steps_ago": 9
       },
       {
@@ -163,6 +166,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.9,
+        "gone": false,
         "steps_ago": 9
       },
       {
@@ -188,6 +192,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.88,
+        "gone": false,
         "steps_ago": 9
       },
       {
@@ -213,6 +218,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.9,
+        "gone": false,
         "steps_ago": 9
       },
       {
@@ -236,6 +242,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.9,
+        "gone": false,
         "steps_ago": 9
       },
       {
@@ -243,7 +250,7 @@
         "location": "L1",
         "source": "step:5",
         "observed_at": 5,
-        "confidence": 0.93,
+        "confidence": 0.95,
         "status": "known",
         "kind": "observed",
         "persistence": "temporary",
@@ -259,6 +266,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.98,
+        "gone": false,
         "steps_ago": 7,
         "history": [
           {
@@ -274,7 +282,7 @@
         "location": "L1",
         "source": "step:4",
         "observed_at": 4,
-        "confidence": 0.92,
+        "confidence": 0.95,
         "status": "known",
         "kind": "observed",
         "persistence": "temporary",
@@ -290,6 +298,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.98,
+        "gone": false,
         "steps_ago": 8,
         "history": [
           {
@@ -323,7 +332,7 @@
           "fact": "door N of L1 is locked",
           "direction": "N",
           "state": "locked",
-          "confidence": 0.92
+          "confidence": 0.95
         },
         "prefer": "current_run",
         "why": "exp_001 is from house_A. step:4 happened in this house."
@@ -349,7 +358,7 @@
           "fact": "door N of L1 is locked",
           "direction": "N",
           "state": "locked",
-          "confidence": 0.92
+          "confidence": 0.95
         },
         "prefer": "current_run",
         "why": "exp_010 is from house_B. step:4 happened in this house."

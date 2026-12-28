@@ -3,12 +3,12 @@
 ## How to rank earlier examples
 - Chose: a weighted overlap of room, objects and mission, with a threshold.
 - Why: each part of a score can be read, and it can say "nothing fits".
-- Rejected: BM25. It was tested, and returned nothing in only 2 of 7 cases where nothing fits. Sentence embeddings need a large download for 22 examples.
+- Rejected: BM25. It was tested, and returned nothing in only 2 of 12 cases where nothing fits. Sentence embeddings need a large download for 22 examples.
 
-## Where to put the threshold
-- Chose: 0.35, plus a good object match when the room type is different.
-- Why: a mission is worth 0.3, so "find cup" can't match on its own.
-- Rejected: only raising the threshold. It would drop useful matches along with the bad ones.
+## What counts as a match
+- Chose: a score of 0.35, with at least two of room, objects and mission matching. A shared doorway helps the ranking but isn't a match. Routes are left out when the target is in view.
+- Why: every room has a doorway, and "find cup" is in most missions.
+- Rejected: dropping anything under 60% of the best score (it lost relevant examples), and ignoring doorways completely (it lost one on the kit's own case).
 
 ## How to store a door that changes
 - Chose: keep every observation and rebuild the beliefs from them.
@@ -21,14 +21,14 @@
 - Rejected: walked doors only. It missed a locked door in the kit's own example run.
 
 ## How certain a door belief is
-- Chose: start at 0.98, drift to 0.5 with a half-life of 40 steps.
-- Why: a door just tried is close to certain. This had the lower error at all three rates of door changes tested.
-- Rejected: starting at 0.9. Ageing then made the error worse, because it was already too low.
+- Chose: start at 0.98 and drift to 0.5, at a speed learned from how often doors change in this house.
+- Why: a door just tried is close to certain, and houses differ.
+- Rejected: starting at 0.9, which was too low at every rate tested. A fixed half-life of 40 steps, which cost more in calm houses.
 
 ## A cup that turns up in another room
-- Chose: mark the old place "unknown".
-- Why: it may have moved, or there may be two. Memory can't tell.
-- Rejected: deleting the old sighting, or doing the same for plants and furniture.
+- Chose: match it with one cup already missing elsewhere. If there is none, mark one older sighting "unknown".
+- Why: one new cup can only be one of the old ones.
+- Rejected: doubting every cup that looks the same, deleting the old sighting, or doing the same for plants and furniture.
 
 ## What counts as a lesson
 - Chose: hand-written ideas, with evidence counted from the data. Two sources and three observations at least.

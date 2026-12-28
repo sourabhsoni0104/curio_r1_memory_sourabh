@@ -12,7 +12,7 @@ Needs Python 3.10 or newer.
 python -m pip install -r requirements.txt
 cd round1/track1_memory
 python starter/run_demos.py     # writes outputs/demo_*.json
-python tests/evaluate.py        # prints every number below, takes under a minute
+python tests/evaluate.py        # prints every number below, takes a minute or two
 ```
 
 ## How it works
@@ -22,24 +22,25 @@ python tests/evaluate.py        # prints every number below, takes under a minut
 - **Doors** keep their full history, and are recognised from both sides.
 - **Conflicts** name the exact old example and the exact step that disagree. This run wins, because it is this house.
 - **Lessons** need at least two sources. Counterexamples stay and lower the confidence.
-- **Old news** gets less certain with every step.
+- **Objects** are counted, so a new red cup can only be one of the old ones.
+- **Old news** gets less certain with every step, faster in a house where doors change often.
 
 The code is in `round1/track1_memory/starter/memory.py`.
 
 ## Results
 
-| | Kit | Own | Fresh |
+| | Kit | Own | Unseen |
 | --- | --- | --- | --- |
-| Returned examples that are relevant | 10/10 | 17/21 | 17/18 |
-| Run scenarios passed | 5/5 | 16/16 | 6/7 |
+| Returned examples that are relevant | 10/10 | 62/71 | 17/18 |
+| Run scenarios passed | 5/5 | 23/23 | 6/6 |
 
-"Fresh" cases were written after the last changes to matching and before running them. In 100 random walks with doors locking and unlocking, 94.6% of its door beliefs were right.
+"Unseen" cases were written before running the version they test, and nothing was changed to pass them. In 100 random walks with doors locking and unlocking, 94.6% of its door beliefs were right.
 
-It can't count identical objects, and it only knows a short list of synonyms. [writeup.md](writeup.md) has the design, the tests with features turned off, and the failures. [DECISIONS.md](DECISIONS.md) has what was chosen and rejected.
+It sometimes adds a loosely related example to its top three, and it only knows a short list of synonyms. [writeup.md](writeup.md) has the design, the tests with features turned off, and the failures. [DECISIONS.md](DECISIONS.md) has what was chosen and rejected.
 
 ## Interface changes
 
-Function names and outputs are as in the kit. `Belief` has five extra fields: `topic`, `about`, `replaced_by`, `note` and `confidence_when_seen`. `load()` was added.
+Function names and outputs are as in the kit. `Belief` has six extra fields: `topic`, `about`, `replaced_by`, `note`, `confidence_when_seen` and `gone`. `load()` was added.
 
 ## Layout
 

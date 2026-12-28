@@ -18,9 +18,7 @@
     {"id": "reworded_mission", "checks": "room and objects carry a mission worded differently", "situation": {"location_type": "dining_room", "visible": ["dining_table"], "mission": "locate the teacup"}, "relevant": ["exp_003", "exp_013", "exp_019"]},
     {"id": "synonyms", "checks": "lounge, couch and television mean living room, sofa and tv", "situation": {"location_type": "lounge", "visible": ["couch", "television"], "mission": "find cup"}, "relevant": ["exp_006", "exp_020", "exp_021"]},
     {"id": "return_from_garden", "checks": "the any-room example matches on mission", "situation": {"location_type": "garden", "visible": ["tree"], "mission": "return to start"}, "relevant": ["exp_016"]},
-    {"id": "entrance", "checks": "the any-mission example matches on room", "situation": {"location_type": "entrance", "visible": ["shoe_rack"], "mission": "find umbrella"}, "relevant": ["exp_015"]}
-  ],
-  "fresh": [
+    {"id": "entrance", "checks": "the any-mission example matches on room", "situation": {"location_type": "entrance", "visible": ["shoe_rack"], "mission": "find umbrella"}, "relevant": ["exp_015"]},
     {"id": "kitchen_other_names", "checks": "other names for a fridge and stove still point to a kitchen", "situation": {"location_type": "hallway", "visible": ["doorway"], "mission": "avoid the kitchen", "glimpses": {"E": ["refrigerator", "oven"]}}, "relevant": ["exp_002", "exp_012", "exp_022"]},
     {"id": "mug_and_saucer", "checks": "a mug by a saucer finds the detector mix-up", "situation": {"location_type": "dining_room", "visible": ["mug", "saucer", "dining_table"], "mission": "find cup next to saucer"}, "relevant": ["exp_003", "exp_013", "exp_019"]},
     {"id": "pantry", "checks": "a pantry is like a storage room", "situation": {"location_type": "pantry", "visible": ["box"], "mission": "find cup"}, "relevant": ["exp_005", "exp_018"]},
@@ -30,6 +28,36 @@
     {"id": "hallway_photo_mission", "checks": "a long mission still finds the hallway routes", "situation": {"location_type": "hallway", "visible": ["plant", "doorway"], "mission": "find the cup next to the saucer, take a picture and return to start without entering the kitchen"}, "relevant": ["exp_001", "exp_007", "exp_009", "exp_010"]},
     {"id": "study_without_lamp", "checks": "the hidden cup example fits any study", "situation": {"location_type": "study", "visible": ["desk", "bookshelf"], "mission": "find cup"}, "relevant": ["exp_008"]},
     {"id": "nursery_cup", "checks": "a saucer in an unseen room finds the saucer examples", "situation": {"location_type": "nursery", "visible": ["cup", "saucer"], "mission": "find cup next to saucer"}, "relevant": ["exp_003", "exp_014", "exp_019"]},
-    {"id": "office_signs", "checks": "signs in a hallway bring back both sign examples", "situation": {"location_type": "hallway", "visible": ["sign", "doorway"], "mission": "find printer"}, "relevant": ["exp_011", "exp_012"]}
+    {"id": "office_signs", "checks": "signs in a hallway bring back both sign examples", "situation": {"location_type": "hallway", "visible": ["sign", "doorway"], "mission": "find printer"}, "relevant": ["exp_011", "exp_012"]},
+    {"id": "study_lamp_and_doorway", "checks": "one clear match comes back alone", "situation": {"location_type": "study", "visible": ["lamp", "desk", "doorway"], "mission": "find cup next to saucer"}, "relevant": ["exp_008"]},
+    {"id": "kitchen_counter", "checks": "only kitchen examples in a kitchen", "situation": {"location_type": "kitchen", "visible": ["counter", "fridge"], "mission": "find cup"}, "relevant": ["exp_004", "exp_014"]},
+    {"id": "sofa_and_mug", "checks": "the wrong-cup example without the door examples", "situation": {"location_type": "living_room", "visible": ["sofa", "mug", "tv"], "mission": "find cup next to saucer"}, "relevant": ["exp_006"]},
+    {"id": "corridor_doorway", "checks": "an unexplored corridor finds the corridor example first, hallways also fit", "situation": {"location_type": "corridor", "visible": ["doorway"], "mission": "find cup"}, "relevant": ["exp_001", "exp_007", "exp_009", "exp_010", "exp_017"]},
+    {"id": "closet_only", "checks": "the closet and the storage room both fit", "situation": {"location_type": "closet", "visible": ["vacuum"], "mission": "find cup"}, "relevant": ["exp_005", "exp_018"]},
+    {"id": "dining_mug", "checks": "a mug beside a saucer, no table", "situation": {"location_type": "dining_room", "visible": ["mug", "saucer"], "mission": "find cup next to saucer"}, "relevant": ["exp_003", "exp_013", "exp_019"]},
+    {"id": "roof", "checks": "nothing fits a roof", "situation": {"location_type": "roof", "visible": ["antenna", "doorway"], "mission": "find cup"}, "relevant": []},
+    {"id": "entrance_cup_mission", "checks": "looking around at the start fits any mission", "situation": {"location_type": "entrance", "visible": ["shoe_rack", "doorway"], "mission": "find cup next to saucer"}, "relevant": ["exp_015"]},
+    {"id": "tv_room_no_cup", "checks": "no cup in view, so the door examples help", "situation": {"location_type": "living_room", "visible": ["tv", "doorway"], "mission": "find cup"}, "relevant": ["exp_006", "exp_020", "exp_021"]},
+    {"id": "kitchen_cup_in_view", "checks": "a cup on the counter, no restriction", "situation": {"location_type": "kitchen", "visible": ["cup", "counter", "sink"], "mission": "find cup"}, "relevant": ["exp_004", "exp_014"]},
+    {"id": "green_cup_shelf", "checks": "a cup on a shelf is the distractor example first", "situation": {"location_type": "dining_room", "visible": ["shelf", "cup", "doorway"], "mission": "take a picture of the cup next to the saucer"}, "relevant": ["exp_003", "exp_006", "exp_013", "exp_019"]},
+    {"id": "hallway_only_doorway", "checks": "a bare hallway still finds the hallway routes", "situation": {"location_type": "hallway", "visible": ["doorway"], "mission": "look for the cup"}, "relevant": ["exp_001", "exp_007", "exp_009", "exp_010"]},
+    {"id": "storage_find_hammer", "checks": "another mission in the same kind of dead end", "situation": {"location_type": "storage", "visible": ["box", "doorway"], "mission": "find hammer"}, "relevant": ["exp_005"]},
+    {"id": "hallway_find_umbrella", "checks": "a hallway and a new mission share only a room type", "situation": {"location_type": "hallway", "visible": ["coat_rack", "doorway"], "mission": "find umbrella"}, "relevant": []},
+    {"id": "attic", "checks": "a doorway and a familiar mission are not enough", "situation": {"location_type": "attic", "visible": ["doorway", "trunk"], "mission": "find cup next to saucer"}, "relevant": []},
+    {"id": "study_cup_in_view", "checks": "the cup is in plain view, but the study example is still the closest", "situation": {"location_type": "study", "visible": ["desk", "cup"], "mission": "find cup"}, "relevant": ["exp_008"]},
+    {"id": "sunroom_bench", "checks": "an unseen room with a cup in it", "situation": {"location_type": "sunroom", "visible": ["bench", "cup"], "mission": "find cup"}, "relevant": ["exp_004", "exp_006"]},
+    {"id": "go_back", "checks": "returning works from a known room type too", "situation": {"location_type": "hallway", "visible": ["plant", "doorway"], "mission": "return to start"}, "relevant": ["exp_016"]}
+  ],
+  "unseen": [
+    {"id": "hallway_sign_kitchen", "checks": "a sign in a hallway and a kitchen to avoid", "situation": {"location_type": "hallway", "visible": ["sign", "doorway"], "mission": "do not enter the kitchen"}, "relevant": ["exp_002", "exp_012", "exp_022"]},
+    {"id": "sofa_no_tv", "checks": "a living room with no cup in view", "situation": {"location_type": "living_room", "visible": ["sofa", "doorway"], "mission": "find cup next to saucer"}, "relevant": ["exp_006", "exp_020", "exp_021"]},
+    {"id": "dining_empty_table", "checks": "the right room before any cup is seen", "situation": {"location_type": "dining_room", "visible": ["dining_table", "doorway"], "mission": "find cup next to saucer"}, "relevant": ["exp_003", "exp_013", "exp_019"]},
+    {"id": "study_lamp_book", "checks": "the lamp example fits another mission in a study", "situation": {"location_type": "study", "visible": ["lamp", "doorway"], "mission": "find keys"}, "relevant": ["exp_008"]},
+    {"id": "storage_cup", "checks": "a storage room is a dead end", "situation": {"location_type": "storage", "visible": ["box", "shelf"], "mission": "find cup"}, "relevant": ["exp_005", "exp_018"]},
+    {"id": "laundry", "checks": "a laundry room is new", "situation": {"location_type": "laundry", "visible": ["washing_machine", "doorway"], "mission": "find cup"}, "relevant": []},
+    {"id": "cellar_box", "checks": "a box in a cellar looks like the storage example", "situation": {"location_type": "cellar", "visible": ["box", "doorway"], "mission": "find cup"}, "relevant": ["exp_005"]},
+    {"id": "corridor_plant", "checks": "a corridor with a plant is like the first hallway", "situation": {"location_type": "corridor", "visible": ["plant", "doorway"], "mission": "find cup"}, "relevant": ["exp_001", "exp_007", "exp_009", "exp_010", "exp_017"]},
+    {"id": "bathroom_mirror", "checks": "nothing about bathrooms or towels", "situation": {"location_type": "bathroom", "visible": ["mirror", "doorway"], "mission": "find towel"}, "relevant": []},
+    {"id": "entrance_return", "checks": "at the entrance on the way back", "situation": {"location_type": "entrance", "visible": ["shoe_rack", "doorway"], "mission": "return to start"}, "relevant": ["exp_015", "exp_016"]}
   ]
 }

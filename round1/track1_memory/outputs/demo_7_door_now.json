@@ -31,7 +31,7 @@
         "location": "L1",
         "source": "step:1",
         "observed_at": 1,
-        "confidence": 0.83,
+        "confidence": 0.78,
         "status": "inferred",
         "kind": "inferred",
         "persistence": "temporary",
@@ -47,6 +47,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.88,
+        "gone": false,
         "steps_ago": 8,
         "history": [
           {
@@ -82,6 +83,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.9,
+        "gone": false,
         "steps_ago": 0
       },
       {
@@ -89,7 +91,7 @@
         "location": "L1",
         "source": "step:5",
         "observed_at": 5,
-        "confidence": 0.95,
+        "confidence": 0.91,
         "status": "known",
         "kind": "observed",
         "persistence": "temporary",
@@ -106,6 +108,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.98,
+        "gone": false,
         "steps_ago": 4,
         "history": [
           {
@@ -144,6 +147,7 @@
         "replaced_by": null,
         "note": "",
         "confidence_when_seen": 0.92,
+        "gone": false,
         "steps_ago": 0,
         "history": [
           {

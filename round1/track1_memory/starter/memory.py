@@ -32,6 +32,7 @@ MOVABLE = {"cup", "mug", "saucer", "book", "keys"}
 ROOM_SPACING = 4.0   # metres between the middles of two neighbouring rooms
 POSE_ERROR = 1.0     # how far off a pose can be and still count
 HALF_LIFE = 40       # steps for the certainty of a temporary belief to halve
+DOOR_HALF_LIFE = 80  # first guess for doors, until this house shows how often they change
 
 
 @dataclass
@@ -52,6 +53,7 @@ class Belief:
     replaced_by: str | None = None # source of the evidence that contradicted this
     note: str = ""
     confidence_when_seen: float | None = None  # confidence before ageing
+    gone: bool = False             # the agent looked in the same place and it wasn't there
 
 
 def same_name(word):
@@ -86,7 +88,7 @@ def overlap(a, b, weight=lambda item: 1.0):
 
 class Memory:
     def __init__(self, prior_path, threshold=THRESHOLD, rare_objects_count_more=True,
-                 link_doors=True, use_position=True, ageing=True):
+                 link_doors=True, use_position=True, ageing="learned", strict=True):
         self.prior = json.loads(Path(prior_path).read_text())
         self.events = []      # current-run events, in order
         self.beliefs = []     # Belief objects, built from events and consolidation
@@ -95,7 +97,8 @@ class Memory:
         self.rare_objects_count_more = rare_objects_count_more
         self.link_doors = link_doors
         self.use_position = use_position
-        self.ageing = ageing
+        self.ageing = ageing  # "learned", "fixed" or None
+        self.strict = strict  # need two matching parts, and skip routes when the target is in view
         self._position = {}   # room -> (x, y) from the first pose there
         self._door_log = {}   # (room, direction) -> [{"step", "state", "source"}]
         self._leads_to = {}   # (room, direction) -> room on the other side
@@ -105,18 +108,30 @@ class Memory:
     def retrieve(self, situation, k=3):
         """Return up to k relevant prior experiences as [(experience, score), ...].
         Return [] when nothing is relevant."""
+        matches = self._matches(situation)
+        in_view = object_labels({"visible": situation.get("visible")})
+        if self.strict and in_view & mission_terms(situation.get("mission")):
+            # The target is in this room, so where to go next doesn't matter.
+            matches = [pair for pair in matches if pair[0]["action"]["action"] != MOVE]
+        return matches[:k]
+
+    def _matches(self, situation):
+        """Everything over the threshold, best first."""
         kept = []
         for exp in self.prior:
             parts = self.score_parts(situation, exp)
             score = round(sum(parts.values()), 3)
-            # In a different room, a shared doorway is not enough. The objects must match well.
-            same_place = parts.get("room") or parts.get("objects", 0) >= WEIGHTS["objects"] / 2
-            if self.threshold == 0 or (score >= self.threshold and same_place):
+            # The same room type, or the same mission, says little on its own. Every room
+            # has a doorway, so sharing one helps the ranking but is not a match.
+            if not (object_labels(situation) & object_labels(exp["situation"])) - {"doorway"}:
+                parts["objects"] = 0
+            agree = sum(value > 0 for value in parts.values()) >= min(2, len(parts))
+            if score >= self.threshold and (agree or not self.strict):
                 kept.append((exp, score))
         # Equal scores: seen more often first, then more recent, then by id.
         kept.sort(key=lambda pair: pair[0]["id"])
         kept.sort(key=lambda pair: (pair[1], pair[0]["times_observed"], pair[0]["last_seen"]), reverse=True)
-        return kept[:k]
+        return kept
 
     def score_parts(self, situation, exp):
         """What room, objects and mission each add to the score. Fields missing from the
@@ -157,13 +172,32 @@ class Memory:
         """Old temporary beliefs get less certain. A door drifts to 0.5, a coin flip
         between open and locked. Anything else drifts to 0."""
         now = max(e["step"] for e in self.events)
+        door_half_life = self.door_half_life() if self.ageing == "learned" else HALF_LIFE
         for b in self.beliefs:
             if b.confidence_when_seen is None:
                 b.confidence_when_seen = b.confidence
             if self.ageing and b.persistence == "temporary" and not b.replaced_by:
                 floor = 0.5 if b.topic == "door" else 0.0
-                left = 0.5 ** ((now - b.observed_at) / HALF_LIFE)
+                half_life = door_half_life if b.topic == "door" else HALF_LIFE
+                left = 0.5 ** ((now - b.observed_at) / half_life)
                 b.confidence = round(floor + (b.confidence_when_seen - floor) * left, 2)
+
+    def door_half_life(self):
+        """How fast doors go out of date in this house.
+
+        Counts changes against the steps between looks at the same door. The first guess
+        counts as half a change, so real evidence takes over quickly."""
+        # A door that flips at rate r is still in its old state with chance 0.5 + 0.5 * exp(-2rt).
+        changes, steps, done = 0.5, DOOR_HALF_LIFE / math.log(2), set()
+        for key in self._door_log:
+            if key in done:
+                continue
+            done |= {key, self._other_side(*key)}
+            history = self.door_history(*key)
+            for before, after in zip(history, history[1:]):
+                changes += before["state"] != after["state"]
+                steps += after["step"] - before["step"]
+        return math.log(2) * steps / (2 * changes)
 
     def _update_beliefs(self, event):
         """Turn an event into beliefs with provenance, and mark older ones it contradicts."""
@@ -276,28 +310,35 @@ class Memory:
     # objects and glimpses
     def _see_objects(self, room, step, observed):
         unmatched = [b for b in self.beliefs if b.topic == "object" and b.location == room]
+        newcomers = []
         for obj in sorted(observed, key=lambda o: not (o.get("attributes") or {}).get("color")):
             label, color = obj["label"], (obj.get("attributes") or {}).get("color")
             same = [b for b in unmatched if b.about["label"] == label
                     and (b.about["color"] == color or not color or not b.about["color"])]
-            same.sort(key=lambda b: b.about["color"] != color)
+            same.sort(key=lambda b: (b.about["color"] != color, b.gone))
             if same:
                 belief = same[0]
                 unmatched.remove(belief)
+                if belief.gone or (color and not belief.about["color"]):
+                    newcomers.append(belief)
                 belief.about["color"] = belief.about["color"] or color
             else:
                 belief = Belief(fact="", location=room, source="", observed_at=step, confidence=0,
                                 topic="object", about={"label": label, "color": color})
                 self.beliefs.append(belief)
+                newcomers.append(belief)
             name = " ".join(filter(None, (belief.about["color"], label)))
             belief.fact, belief.source, belief.observed_at = f"{name} in {room}", f"step:{step}", step
             belief.confidence = belief.confidence_when_seen = 0.6 if obj.get("partially_visible") else 0.9
-            belief.status, belief.note = "known", ""
+            belief.status, belief.note, belief.gone, belief.replaced_by = "known", "", False, None
             belief.supporting.append(f"step:{step}")
-            self._doubt_elsewhere(belief)
         for belief in unmatched:
-            # Gone, hidden or missed by the detector. We can't tell which.
-            self._doubt(belief, step, f"not seen at step {step}: moved, hidden or missed")
+            if not belief.gone:
+                # Gone, hidden or missed by the detector. We can't tell which.
+                belief.gone = True
+                self._doubt(belief, step, f"not seen at step {step}: moved, hidden or missed")
+        for belief in newcomers:
+            self._where_from(belief, step)
 
     def _doubt(self, belief, step, note):
         belief.status, belief.note = "unknown", note
@@ -305,16 +346,24 @@ class Memory:
         belief.confidence = min(belief.confidence, belief.confidence_when_seen)
         belief.counterexamples.append(f"step:{step}")
 
-    def _doubt_elsewhere(self, seen):
-        """A red cup here may be the red cup from another room. It could also be a second
-        one, so the old place becomes unknown, not wrong."""
-        if seen.about["label"] not in MOVABLE or not seen.about["color"]:
+    def _where_from(self, new, step):
+        """A red cup that is new here may be one from another room. It can only be one of them.
+
+        One already missing elsewhere is the likely answer, so that place is replaced.
+        Otherwise the oldest sighting becomes unknown: it moved, or there is one more cup.
+        A cup found where it was before is not new, so it casts no doubt on the others."""
+        if new.about["label"] not in MOVABLE or not new.about["color"]:
             return
-        for b in self.beliefs:
-            if b.topic == "object" and b.about == seen.about and b.location != seen.location \
-                    and b.status == "known" and b.observed_at < seen.observed_at:
-                self._doubt(b, seen.observed_at,
-                            f"one like it was in {seen.location} at step {seen.observed_at}: moved, or there are two")
+        alike = [b for b in self.beliefs if b.topic == "object" and b.about == new.about
+                 and b.location != new.location and b.observed_at < step and not b.replaced_by]
+        gone, known = [b for b in alike if b.gone], [b for b in alike if b.status == "known"]
+        if gone:
+            old = max(gone, key=lambda b: b.observed_at)
+            old.status, old.replaced_by = "contradicted", f"step:{step}"
+            old.note = f"probably the one seen in {new.location} at step {step}"
+        elif known:
+            self._doubt(min(known, key=lambda b: b.observed_at), step,
+                        f"one like it was in {new.location} at step {step}: moved, or there is one more")
 
     def _see_glimpse(self, room, direction, labels, step):
         self.beliefs = [b for b in self.beliefs if not (
@@ -377,9 +426,9 @@ class Memory:
         """-> {"prior": [...], "current_run": [...], "conflicts": [...], "unknowns": [...]}"""
         obs, room = current_observation, current_observation["location_id"]
         situation = self._situation(obs)
-        matches = self.retrieve(situation, k=len(self.prior))
+        matches = self._matches(situation)
         return {
-            "prior": [self._prior_entry(exp, score) for exp, score in matches[:3]],
+            "prior": [self._prior_entry(exp, score) for exp, score in self.retrieve(situation)],
             "current_run": [self._run_entry(b) for b in self.beliefs
                             if b.location == room and not b.replaced_by],
             "conflicts": self._conflicts(room, matches),

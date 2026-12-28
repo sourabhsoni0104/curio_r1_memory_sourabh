@@ -16,19 +16,22 @@ DATA, KIT = HERE.parent, HERE.parents[2]
 sys.path[:0] = [str(HERE), str(DATA / "starter"), str(KIT)]
 from curio_env import CurioEnv  # noqa: E402
 from memory import MOVE, Memory, mission_terms, object_labels  # noqa: E402
-from scenarios import FRESH, OWN, SUPPLIED  # noqa: E402
+from scenarios import OWN, SUPPLIED, UNSEEN  # noqa: E402
 
 VERSIONS = {
     "full": {},
-    "no threshold": {"threshold": 0},
+    "no threshold": {"threshold": 0, "strict": False},
+    "not strict": {"strict": False},
     "all objects equal": {"rare_objects_count_more": False},
     "doors not linked": {"link_doors": False},
     "no positions": {"use_position": False},
-    "no ageing": {"ageing": False},
+    "fixed ageing": {"ageing": "fixed"},
+    "no ageing": {"ageing": None},
 }
-GROUPS = {"supplied": SUPPLIED, "own": OWN, "fresh": FRESH}
+GROUPS = {"supplied": SUPPLIED, "own": OWN, "unseen": UNSEEN}
 RUNS, STEPS, CHANGE_CHANCE = 100, 40, 0.1
-IN_SIMULATOR = ("full", "doors not linked", "no positions", "no ageing")  # the others only change retrieval
+HOUSES = {"calm": 0.02, "normal": 0.1, "restless": 0.3}  # chance per step that a door changes
+IN_SIMULATOR = ("full", "doors not linked", "no positions", "fixed ageing", "no ageing")  # the others only change retrieval
 
 
 def memory(**options):
@@ -84,7 +87,7 @@ def scenarios(group, options):
     return {"passed": f"{len(group) - len(failed)}/{len(group)}", "failed": failed}
 
 
-def simulator(options):
+def simulator(options, change_chance=CHANGE_CHANCE, first_seed=0):
     """Random walks in the practice house while doors lock and unlock at random.
 
     After every step, each door of the current room is compared with the real one.
@@ -93,7 +96,7 @@ def simulator(options):
     Only this script looks at the real doors. The memory only gets events."""
     asked = known = right = error = 0
     with tempfile.TemporaryDirectory() as folder:
-        for seed in range(RUNS):
+        for seed in range(first_seed, first_seed + RUNS):
             rng = random.Random(seed)
             env, mem = CurioEnv(KIT / "layouts" / "practice.json", run_dir=folder, seed=seed), memory(**options)
             obs = env.reset()
@@ -103,7 +106,7 @@ def simulator(options):
                 obs = env.step(action)
                 mem.add_event({"step": obs["step"], "location_id": room, "pose": pose, "action": action,
                                "outcome": obs["last_outcome"], "arrived_at": obs["location_id"]})
-                if rng.random() < CHANGE_CHANCE:
+                if rng.random() < change_chance:
                     a = rng.choice(sorted(env.exits))
                     door = env.exits[a][rng.choice(sorted(env.exits[a]))]
                     door["blocked"] = not door["blocked"]
@@ -150,6 +153,13 @@ def main():
     for version in IN_SIMULATOR:
         sim = results[version]["simulator"]
         print(f"{version:<18}known {sim['known_percent']}%   right when known {sim['right_percent']}%   error {sim['error']}")
+    print("\nerror in door confidence, by how often doors change")
+    print(f"{'':<18}" + "".join(f"{house:>10}" for house in HOUSES))
+    results["houses"] = {}
+    for version in ("full", "fixed ageing", "no ageing"):
+        errors = {house: simulator(VERSIONS[version], chance)["error"] for house, chance in HOUSES.items()}
+        results["houses"][version] = errors
+        print(f"{version:<18}" + "".join(f"{error:>10}" for error in errors.values()))
     print("\nwhat the full version gets wrong")
     full = results["full"]
     for group in GROUPS:

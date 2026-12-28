@@ -22,7 +22,8 @@
       },
       "replaced_by": null,
       "note": "no counterexample found yet",
-      "confidence_when_seen": null
+      "confidence_when_seen": null,
+      "gone": false
     },
     {
       "fact": "most doorways can be crossed, but any of them can be locked on a given day",
@@ -59,7 +60,8 @@
       },
       "replaced_by": null,
       "note": "exp_009, exp_020, step:4 went the other way, so confidence is 0.85 instead of 0.96",
-      "confidence_when_seen": null
+      "confidence_when_seen": null,
+      "gone": false
     },
     {
       "fact": "storage rooms and closets are rarely worth searching for a cup",
@@ -81,7 +83,8 @@
       },
       "replaced_by": null,
       "note": "no counterexample found yet",
-      "confidence_when_seen": null
+      "confidence_when_seen": null,
+      "gone": false
     }
   ],
   "status": "ok",
