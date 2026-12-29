@@ -49,6 +49,7 @@ Function names and outputs are as in the kit. `Belief` has six extra fields: `to
 | `round1/track1_memory/` | The memory, its data, demos and tests |
 | `curio_env/`, `layouts/`, `run_agent.py` | The simulator |
 | `docs/interface_contract.md` | Formats for observations, events and actions |
+| `AI_USE.md` | How AI was used |
 | `round1/track2_decision/`, `round1/track3_spatial/` | Other parts of the kit, not started |
 
 The simulator, data and starter files come from the Curio recruitment kit.
